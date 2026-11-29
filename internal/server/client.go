@@ -25,6 +25,8 @@ func handleClient(conn net.Conn) {
 
 	message = strings.TrimSpace(message)
 
+	log.Printf("Client %s sent: %s", addr, message)
+
 	response := fmt.Sprintf("Message received: %s\n", message)
 
 	_, err = conn.Write([]byte(response))
